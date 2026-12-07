@@ -1,135 +1,112 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUpRight, Code2, Github, Layers3, Mail, Menu, X, Shield, Terminal, Workflow } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Mail, Menu, X, Check, Copy, FolderGit2, Layers3, Terminal, Globe, Code2, Boxes } from 'lucide-react';
 import './portfolio.css';
 
-const github = 'https://github.com/yentheterrible';
-const avatar = 'https://avatars.githubusercontent.com/u/174744863?v=4';
+const gh = 'https://github.com/yentheterrible';
 const docs = 'https://monolith.yentheterrible.workers.dev/docs/';
 const havoc = 'https://havocbot.pages.dev';
+const avatar = 'https://avatars.githubusercontent.com/u/174744863?v=4';
+
+const repos = [
+  { name: 'Havoc Library', slug: 'havoc-lib', type: 'Libraries', language: 'Luau', description: 'An earlier interface and utility framework with themes, window management, search and responsive scaling.', icon: Layers3 },
+  { name: 'Havoc Visual Engine', slug: 'havoc-visual-engine', type: 'Systems', language: 'Python / Luau', description: 'A Windows visualization experiment combining a local WebSocket data bridge, configurable rendering and a desktop settings interface.', icon: Boxes },
+  { name: 'RL Bot', slug: 'RL-bot', type: 'Systems', language: 'Python', description: 'A Rocket League bot experiment using RLBot, ball prediction, steering controllers and state-based decision logic.', icon: Terminal },
+  { name: 'Winds', slug: 'winds', type: 'Web', language: 'TypeScript', description: 'A React product website with feature showcases, community sections, pricing and FAQ pages.', icon: Globe },
+  { name: 'Arsenal', slug: 'arsenal', type: 'Experiments', language: 'Luau', description: 'An earlier game-specific scripting project exploring interface integration, state management and resource cleanup.', icon: Code2 },
+  { name: 'Blade Ball', slug: 'blade-ball', type: 'Experiments', language: 'Luau', description: 'A game scripting experiment involving trajectory prediction, configuration and diagnostic logging.', icon: Code2 },
+  { name: 'Steal an Egg', slug: 'steal-an-egg', type: 'Experiments', language: 'Luau', description: 'A standalone game-specific scripting experiment with runtime state and launch validation.', icon: Code2 },
+  { name: 'Portfolio', slug: 'portfolio', type: 'Web', language: 'TypeScript / CSS', description: 'The source of this site, built with React, Vite and a custom responsive visual system.', icon: Globe },
+];
 
 const experience = [
-  { name: 'H4xScripts', role: 'Bot development & management', size: '~253K members', description: 'Discord bot development, command systems, API integrations and server automation.' },
-  { name: 'Ronix', role: 'Former administrator', size: '~800K members', description: 'Community operations, moderation infrastructure, automation tools and custom integrations.' },
-  { name: 'Snowy Hub', role: 'Former developer', size: '~410K members', description: 'Custom moderation tools and community security features.' },
+  { name: 'H4xScripts', role: 'Bot development & management', members: '253K', description: 'Discord bots, command systems, API integrations and community automation.' },
+  { name: 'Ronix', role: 'Former administrator', members: '800K', description: 'Community operations, moderation systems and automation integrations.' },
+  { name: 'Snowy Hub', role: 'Former developer', members: '410K', description: 'Moderation tools and community protection features.' },
 ];
-
 const archive = [
-  { name: 'UwUMP', category: 'Discord automation', description: 'An earlier multipurpose bot with moderation, staff management and protection tools.' },
-  { name: 'Luigi', category: 'Discord economy', description: 'Virtual currency, progression systems and community leaderboards.' },
-  { name: 'castle.aic', category: 'Infrastructure', description: 'An earlier architecture and infrastructure project exploring deployment and scalable systems.' },
+  { name: 'UwUMP', description: 'Multipurpose Discord bot with moderation and staff management.' },
+  { name: 'Luigi', description: 'Discord economy bot with virtual currency, progression and leaderboards.' },
+  { name: 'castle.aic', description: 'Earlier infrastructure and deployment project.' },
 ];
+const filters = ['All', 'Libraries', 'Systems', 'Web', 'Experiments'];
 
-function External({ href, children, primary = false }: { href: string; children: ReactNode; primary?: boolean }) {
-  return <a className={'yen-action' + (primary ? ' yen-action-primary' : '')} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true" /></a>;
-}
-
-function SectionHeading({ number, title, note }: { number: string; title: string; note: string }) {
-  return <div className="yen-section-heading"><div><span className="yen-kicker">{number} / {note}</span><h2>{title}</h2></div></div>;
+function LinkOut({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
+  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true" /></a>;
 }
 
 export default function Home() {
   const [menu, setMenu] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
+  const [filter, setFilter] = useState('All');
+  const [copy, setCopy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const [copyStatus, setCopyStatus] = useState('');
-  const links = [{ href: '#work', label: 'Work' }, { href: '#experience', label: 'Experience' }, { href: '#about', label: 'About' }, { href: '#contact', label: 'Contact' }];
-  async function copyDiscord() {
-    try { await navigator.clipboard.writeText('yentheterrible_'); setCopyStatus('Copied'); }
-    catch { setCopyStatus('Discord: yentheterrible_'); }
-  }
+  const items = filter === 'All' ? repos : repos.filter(item => item.type === filter);
+  const links = [['#work', 'Work'], ['#repositories', 'Code'], ['#experience', 'Experience'], ['#contact', 'Contact']];
+  async function copyDiscord() { try { await navigator.clipboard.writeText('yentheterrible_'); setCopy(true); } catch { setCopy(false); } }
 
-  return (
-    <div className="yen-site" id="top">
-      <a className="yen-skip" href="#work">Skip to projects</a>
-      <header className="yen-header">
-        <div className="yen-shell yen-header-inner">
-          <a className="yen-brand" href="#top" aria-label="yen, home" onClick={() => setMenu(false)}>
-            <span className="yen-brand-mark">y.</span><span>yen<span className="yen-brand-dot">.</span></span>
-          </a>
-          <nav className={'yen-nav' + (menu ? ' is-open' : '')} id="portfolio-nav" aria-label="Main navigation">
-            {links.map(link => <a key={link.href} href={link.href} onClick={() => setMenu(false)}>{link.label}</a>)}
-          </nav>
-          <a className="yen-header-github" href={github} aria-label="GitHub profile" target="_blank" rel="noopener noreferrer"><Github size={20} /></a>
-          <button type="button" className="yen-menu" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="portfolio-nav" aria-label={menu ? 'Close navigation' : 'Open navigation'}>{menu ? <X size={22} /> : <Menu size={22} />}</button>
+  return <div className="yp" id="top">
+    <a className="yp-skip" href="#work">Skip to work</a>
+    <header className="yp-header"><div className="yp-shell yp-nav-wrap">
+      <a className="yp-wordmark" href="#top" onClick={() => setMenu(false)}>yen<span>.</span></a>
+      <nav id="yp-nav" aria-label="Main navigation" className={menu ? 'yp-nav open' : 'yp-nav'}>{links.map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}</nav>
+      <a href={gh} className="yp-nav-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><Github size={20} /></a>
+      <button className="yp-menu" type="button" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="yp-nav">{menu ? <X size={22} /> : <Menu size={22} />}</button>
+    </div></header>
+
+    <main className="yp-shell">
+      <section className="yp-hero">
+        <div className="yp-profile">
+          <div className="yp-avatar">{avatarFailed ? <span>y.</span> : <img src={avatar} alt="yen's GitHub avatar" width={66} height={66} onError={() => setAvatarFailed(true)} />}</div>
+          <div><h2>yen.</h2><LinkOut href={gh} className="yp-handle">@yentheterrible</LinkOut></div>
+          <span className="yp-availability"><i /> Independent developer</span>
         </div>
-      </header>
+        <div className="yp-hero-content">
+          <div><div className="yp-eyebrow">Development / Design / Systems</div><h1>Software with<br className="yp-desktop-break" /> <em>intent.</em></h1></div>
+          <div className="yp-hero-side"><p>I build interfaces, developer tools and automation systems. Currently working on Monolith, a Luau UI framework, and Havoc, a multipurpose Discord bot.</p><div className="yp-actions"><a href="#work" className="yp-button yp-primary">Selected work <ArrowDown size={16} /></a><LinkOut href={gh} className="yp-button">GitHub</LinkOut></div></div>
+        </div>
+        <div className="yp-hero-bottom"><span>01 / Portfolio</span><span>Designing, building, refining.</span></div>
+      </section>
 
-      <main className="yen-shell">
-        <section className="yen-hero" aria-labelledby="hero-title">
-          <div className="yen-hero-main">
-            <div className="yen-kicker yen-hero-kicker"><span className="yen-status-dot" /> Independent developer <span className="yen-kicker-divider" /> Portfolio</div>
-            <h1 id="hero-title">I build software<br />that <span>feels considered.</span></h1>
-            <p>I'm yen, a developer working on interface libraries, Discord automation and the systems behind them. I care about clean architecture, thoughtful design and software that works as well as it looks.</p>
-            <div className="yen-actions"><a className="yen-action yen-action-primary" href="#work">Explore my work <ArrowDown size={16} aria-hidden="true" /></a><External href={github}>GitHub</External></div>
+      <section className="yp-section" id="work">
+        <div className="yp-section-head"><div><span className="yp-eyebrow">01 — Featured</span><h2>Current projects</h2></div><span className="yp-section-count">02</span></div>
+        <article className="yp-feature">
+          <div className="yp-feature-media yp-monolith-media">
+            <span className="yp-media-label">MONOLITH <span>01 / UI FRAMEWORK</span></span>
+            {failed ? <div className="yp-media-fallback"><Layers3 size={44} /><strong>Monolith</strong></div> : <img src="https://monolith.yentheterrible.workers.dev/assets/foundation.webp" alt="Monolith settings interface" onError={() => setFailed(true)} decoding="async" />}
           </div>
-          <aside className="yen-identity">
-            <div className="yen-identity-top"><span className="yen-kicker">Developer profile</span><Code2 size={19} aria-hidden="true" /></div>
-            <div className="yen-avatar-wrap">{avatarFailed ? <span className="yen-avatar-fallback">y.</span> : <img src={avatar} alt="yen's GitHub profile avatar" width={88} height={88} onError={() => setAvatarFailed(true)} />}</div>
-            <h2>yen.</h2><a href={github} target="_blank" rel="noopener noreferrer">@yentheterrible <ArrowUpRight size={13} aria-hidden="true" /></a>
-            <div className="yen-identity-bottom"><span>Currently building</span><strong>Monolith &amp; Havoc</strong></div>
-          </aside>
-        </section>
-
-        <section className="yen-section" id="work">
-          <SectionHeading number="01" title="Selected work." note="Projects" />
-          <div className="yen-projects">
-            <article className="yen-project yen-monolith">
-              <div className="yen-project-art">
-                <div className="yen-art-label"><span>MONOLITH / INTERFACE LIBRARY</span><span>01</span></div>
-                {!imageFailed ? <img src="https://monolith.yentheterrible.workers.dev/assets/foundation.webp" alt="Monolith's graphite interface and settings panel" loading="lazy" decoding="async" onError={() => setImageFailed(true)} /> : <div className="yen-monolith-fallback"><Layers3 size={46} aria-hidden="true" /><strong>Monolith</strong><span>Interface framework for Luau</span></div>}
-              </div>
-              <div className="yen-project-body">
-                <div className="yen-project-meta"><span className="yen-kicker">Luau / Interface framework</span><span className="yen-state"><span /> In development</span></div>
-                <h3>Monolith</h3>
-                <p>A standalone UI framework combining responsive windows, reusable controls, configurable materials and application-level utilities. Inspired by desktop software rather than conventional game menus.</p>
-                <div className="yen-project-facts"><div><strong>24</strong><span>Component constructors</span></div><div><strong>10.8K+</strong><span>Icon mappings</span></div><div><strong>5</strong><span>Theme presets</span></div></div>
-                <div className="yen-actions"><External href={docs} primary>Documentation</External><External href={github + '/monolith'}>Source</External></div>
-              </div>
-            </article>
-            <article className="yen-project yen-havoc">
-              <div className="yen-havoc-art">
-                <div className="yen-art-label"><span>HAVOC / DISCORD AUTOMATION</span><span>02</span></div>
-                <div className="yen-havoc-symbol"><Shield size={42} strokeWidth={1.3} aria-hidden="true" /><span>havoc<span>.</span></span></div>
-                <div className="yen-module-grid">{['Moderation', 'Automod', 'Server protection', 'Music', 'Logging', 'Support tickets'].map((module, i) => <div key={module}><span>{String(i + 1).padStart(2, '0')}</span>{module}</div>)}</div>
-                <div className="yen-art-caption">Feature overview / documented modules</div>
-              </div>
-              <div className="yen-project-body">
-                <div className="yen-project-meta"><span className="yen-kicker">Discord / Automation</span><span className="yen-state"><span /> Latest bot</span></div>
-                <h3>Havoc</h3>
-                <p>My current multipurpose Discord bot, bringing community management, moderation, automation and everyday utilities together. Its documentation covers setup, permissions, commands and individual modules.</p>
-                <div className="yen-tags"><span>Moderation</span><span>Security</span><span>Community tools</span></div>
-                <div className="yen-actions"><External href={havoc} primary>Visit website</External><External href={havoc + '/docs'}>Documentation</External></div>
-              </div>
-            </article>
+          <div className="yp-feature-copy"><span className="yp-eyebrow">Luau · In development</span><h3>Monolith<span>.</span></h3><p>A component-based interface framework inspired by Raycast and macOS. Built around responsive windows, configurable materials, reusable controls and application-level utilities.</p>
+            <div className="yp-facts"><div><b>24</b><small>Components</small></div><div><b>10.8K+</b><small>Icon mappings</small></div><div><b>5</b><small>Theme presets</small></div></div>
+            <div className="yp-actions"><LinkOut href={docs} className="yp-button yp-primary">Documentation</LinkOut><LinkOut href={gh + '/monolith'} className="yp-button">Source</LinkOut></div>
           </div>
-          <details className="yen-archive"><summary><span><strong>Project archive</strong><small>Earlier work and experiments</small></span><span className="yen-archive-count">03 <span className="yen-plus">+</span></span></summary><div className="yen-archive-grid">{archive.map(project => <article key={project.name}><span className="yen-kicker">{project.category}</span><h3>{project.name}</h3><p>{project.description}</p></article>)}</div></details>
-        </section>
-
-        <section className="yen-section" id="experience">
-          <SectionHeading number="02" title="Experience." note="Community & engineering" />
-          <p className="yen-section-intro">Development and operations work across established Discord communities.</p>
-          <div className="yen-experience">{experience.map(item => <article key={item.name}><div className="yen-experience-name"><span className="yen-experience-dot" /><div><h3>{item.name}</h3><span>{item.role}</span></div></div><p>{item.description}</p><span className="yen-members">{item.size}</span></article>)}</div>
-          <p className="yen-footnote">Community sizes are approximate historical membership figures, not measured users of my software.</p>
-        </section>
-
-        <section className="yen-section" id="about">
-          <SectionHeading number="03" title="How I work." note="About & capabilities" />
-          <div className="yen-about-grid">
-            <article className="yen-about-copy"><span className="yen-kicker">My approach</span><h3>Good software starts with a solid foundation.</h3><p>I enjoy building reusable systems, improving developer experience and refining interfaces until the details make sense. I value maintainability, performance and testing over unnecessary complexity.</p><External href={github}>Explore repositories</External></article>
-            <div className="yen-capabilities">
-              <article><Terminal size={21} aria-hidden="true" /><div><h3>Languages</h3><p>Python, TypeScript, JavaScript, Lua / Luau, C#, Rust, HTML &amp; CSS</p></div></article>
-              <article><Workflow size={21} aria-hidden="true" /><div><h3>Systems &amp; automation</h3><p>APIs, backend services, Discord bots, command systems and integrations.</p></div></article>
-              <article><Layers3 size={21} aria-hidden="true" /><div><h3>Interface engineering</h3><p>Component libraries, responsive layouts, design systems and documentation.</p></div></article>
-            </div>
+        </article>
+        <article className="yp-feature yp-feature-reverse">
+          <div className="yp-feature-media yp-havoc-media">
+            <span className="yp-media-label">HAVOC <span>02 / DISCORD BOT</span></span>
+            <div className="yp-havoc-visual"><img src={import.meta.env.BASE_URL + 'havoc-avatar.jpg'} width={112} height={112} alt="Havoc bot avatar" loading="lazy" /><div><strong>havoc.</strong><span>Community automation</span></div></div>
+            <div className="yp-havoc-modules">{['Moderation', 'Automod', 'Protection', 'Logging', 'Music', 'Tickets'].map(m => <span key={m}>{m}</span>)}</div>
           </div>
-        </section>
+          <div className="yp-feature-copy"><span className="yp-eyebrow">Discord · Current project</span><h3>Havoc<span>.</span></h3><p>My latest Discord bot, designed for community management and everyday server operations. Moderation, automated protection, logging, music and support tools in one project.</p><p className="yp-secondary-copy">The website includes setup guides, permission references and module documentation.</p><div className="yp-actions"><LinkOut href={havoc} className="yp-button yp-primary">Visit website</LinkOut><LinkOut href={havoc + '/docs'} className="yp-button">Documentation</LinkOut></div></div>
+        </article>
+      </section>
 
-        <section className="yen-section yen-contact" id="contact">
-          <div><span className="yen-kicker">04 / Contact</span><h2>Have something<br />worth building?</h2><p>For project ideas, collaboration or technical discussions, reach out through the links below.</p></div>
-          <div className="yen-contact-actions"><External href={github} primary>GitHub profile</External><a className="yen-action" href="mailto:yenthet3rrible@gmail.com"><Mail size={16} aria-hidden="true" /> Email <ArrowUpRight size={15} aria-hidden="true" /></a><button type="button" className="yen-action" onClick={copyDiscord}>Copy Discord username <span aria-hidden="true">↗</span></button><span className="yen-copy-status" role="status">{copyStatus}</span></div>
-        </section>
-      </main>
-      <footer className="yen-shell yen-footer"><span>yen. <span className="yen-footer-muted">/ Independent developer</span></span><a href="#top">Back to top ↑</a></footer>
-    </div>
-  );
+      <section className="yp-section" id="repositories">
+        <div className="yp-section-head"><div><span className="yp-eyebrow">02 — Public code</span><h2>Beyond the featured work.</h2></div><LinkOut href={gh + '?tab=repositories'} className="yp-inline">All repositories</LinkOut></div>
+        <p className="yp-section-intro">Libraries, web projects, systems and smaller experiments from my GitHub.</p>
+        <div className="yp-filters" aria-label="Filter repositories">{filters.map(f => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
+        <div className="yp-repo-grid">{items.map(item => { const Icon = item.icon; return <article key={item.slug} className="yp-repo"><div className="yp-repo-top"><Icon size={20} strokeWidth={1.6} aria-hidden="true" /><LinkOut href={gh + '/' + item.slug} className="yp-repo-link"><span className="yp-sr">View {item.name} on GitHub</span></LinkOut></div><h3><a href={gh + '/' + item.slug} target="_blank" rel="noopener noreferrer">{item.name}</a></h3><p>{item.description}</p><div className="yp-repo-meta"><span><i className={item.language.includes('Python') ? 'python' : item.language.includes('TypeScript') ? 'ts' : 'lua'} />{item.language}</span><span>{item.type}</span></div></article>; })}</div>
+        <details className="yp-archive"><summary><span><FolderGit2 size={18} /> Earlier projects <small>03</small></span><span className="yp-plus">+</span></summary><div>{archive.map(a => <article key={a.name}><h3>{a.name}</h3><p>{a.description}</p></article>)}</div></details>
+      </section>
+
+      <section className="yp-section" id="experience">
+        <div className="yp-section-head"><div><span className="yp-eyebrow">03 — Background</span><h2>Experience</h2></div></div>
+        <div className="yp-experience">{experience.map(e => <article key={e.name}><div><h3>{e.name}</h3><span>{e.role}</span></div><p>{e.description}</p><div className="yp-member"><b>~{e.members}</b><small>Members</small></div></article>)}</div>
+        <p className="yp-note">Approximate historical community membership, not software user counts.</p>
+      </section>
+
+      <section className="yp-section yp-about" id="about"><div><span className="yp-eyebrow">04 — Approach</span><h2>Details matter.</h2><p>My focus is on maintainable code, useful abstractions and interfaces that feel consistent. I like building systems that can grow without becoming harder to work with.</p></div><div className="yp-stack"><span className="yp-eyebrow">Technical interests</span><div>{['Python', 'TypeScript / JavaScript', 'Lua / Luau', 'C#', 'Rust', 'HTML / CSS', 'APIs & backend', 'UI engineering', 'Discord automation'].map(s => <span key={s}>{s}</span>)}</div></div></section>
+
+      <section className="yp-section yp-contact" id="contact"><div><span className="yp-eyebrow">05 — Contact</span><h2>Let's build something.</h2><p>Project ideas, technical discussions and collaborations.</p></div><div className="yp-contact-links"><LinkOut href={gh} className="yp-contact-link"><Github size={18} /> GitHub</LinkOut><a href="mailto:yenthet3rrible@gmail.com" className="yp-contact-link"><Mail size={18} /> Email <ArrowUpRight size={15} /></a><button type="button" className="yp-contact-link" onClick={copyDiscord}>{copy ? <Check size={18} /> : <Copy size={18} />}<span>{copy ? 'Copied' : 'yentheterrible_'}</span><small>Discord</small></button><span className="yp-sr" role="status">{copy ? 'Discord username copied' : ''}</span></div></section>
+    </main>
+    <footer className="yp-shell yp-footer"><span>yen. <span>Independent developer</span></span><a href="#top">Back to top ↑</a></footer>
+  </div>;
 }
