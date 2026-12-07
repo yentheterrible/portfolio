@@ -12,9 +12,9 @@ const repos = [
   { name: 'Havoc Visual Engine', slug: 'havoc-visual-engine', type: 'Systems', language: 'Python / Luau', description: 'A Windows visualization experiment combining a local WebSocket data bridge, configurable rendering and a desktop settings interface.', icon: Boxes },
   { name: 'RL Bot', slug: 'RL-bot', type: 'Systems', language: 'Python', description: 'A Rocket League bot experiment using RLBot, ball prediction, steering controllers and state-based decision logic.', icon: Terminal },
   { name: 'Winds', slug: 'winds', type: 'Web', language: 'TypeScript', description: 'A React product website with feature showcases, community sections, pricing and FAQ pages.', icon: Globe },
-  { name: 'Arsenal', slug: 'arsenal', type: 'Experiments', language: 'Luau', description: 'An earlier game-specific scripting project exploring interface integration, state management and resource cleanup.', icon: Code2 },
-  { name: 'Blade Ball', slug: 'blade-ball', type: 'Experiments', language: 'Luau', description: 'A game scripting experiment involving trajectory prediction, configuration and diagnostic logging.', icon: Code2 },
-  { name: 'Steal an Egg', slug: 'steal-an-egg', type: 'Experiments', language: 'Luau', description: 'A standalone game-specific scripting experiment with runtime state and launch validation.', icon: Code2 },
+  { name: 'Arsenal', slug: 'arsenal', type: 'Scripts', language: 'Luau', description: 'An earlier game-specific scripting project exploring interface integration, state management and resource cleanup.', icon: Code2 },
+  { name: 'Blade Ball', slug: 'blade-ball', type: 'Scripts', language: 'Luau', description: 'A game scripting experiment involving trajectory prediction, configuration and diagnostic logging.', icon: Code2 },
+  { name: 'Steal an Egg', slug: 'steal-an-egg', type: 'Scripts', language: 'Luau', description: 'A standalone game-specific scripting experiment with runtime state and launch validation.', icon: Code2 },
   { name: 'Portfolio', slug: 'portfolio', type: 'Web', language: 'TypeScript / CSS', description: 'The source of this site, built with React, Vite and a custom responsive visual system.', icon: Globe },
 ];
 
@@ -28,7 +28,7 @@ const archive = [
   { name: 'Luigi', description: 'Discord economy bot with virtual currency, progression and leaderboards.' },
   { name: 'castle.aic', description: 'Earlier infrastructure and deployment project.' },
 ];
-const filters = ['All', 'Libraries', 'Systems', 'Web', 'Experiments'];
+const filters = ['All', 'Libraries', 'Systems', 'Web', 'Scripts'];
 
 function LinkOut({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
   return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={15} aria-hidden="true" /></a>;
@@ -112,7 +112,7 @@ export default function Home() {
 
       <section className="yp-section" id="repositories">
         <div className="yp-section-head"><div><h2>Other projects</h2></div><LinkOut href={gh + '?tab=repositories'} className="yp-inline">All repositories</LinkOut></div>
-        <p className="yp-section-intro">Libraries, web projects, systems and smaller experiments from my GitHub.</p>
+        <p className="yp-section-intro">Libraries, web projects, systems and scripts from my GitHub.</p>
         <div className="yp-filters" aria-label="Filter repositories">{filters.map(f => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
         <div className="yp-repo-grid">{items.map(item => { const Icon = item.icon; return <article key={item.slug} className="yp-repo"><div className="yp-repo-top"><Icon size={20} strokeWidth={1.6} aria-hidden="true" /><LinkOut href={gh + '/' + item.slug} className="yp-repo-link"><span className="yp-sr">View {item.name} on GitHub</span></LinkOut></div><h3><a href={gh + '/' + item.slug} target="_blank" rel="noopener noreferrer">{item.name}</a></h3><p>{item.description}</p><div className="yp-repo-meta"><span><i className={item.language.includes('Python') ? 'python' : item.language.includes('TypeScript') ? 'ts' : 'lua'} />{item.language}</span><span>{item.type}</span></div></article>; })}</div>
         <details className="yp-archive"><summary><span><FolderGit2 size={18} /> Earlier projects <small>03</small></span><span className="yp-plus">+</span></summary><div>{archive.map(a => <article key={a.name}><h3>{a.name}</h3><p>{a.description}</p></article>)}</div></details>
