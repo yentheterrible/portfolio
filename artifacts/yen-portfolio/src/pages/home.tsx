@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Mail, Menu, X, Check, Copy, FolderGit2, Layers3, Terminal, Globe, Code2, Boxes } from 'lucide-react';
 import './portfolio.css';
 
@@ -36,6 +36,27 @@ function LinkOut({ href, children, className = '' }: { href: string; children: R
 
 export default function Home() {
   const [menu, setMenu] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenu(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMenu(false); menuRef.current?.focus(); }
+    };
+    const desktop = window.matchMedia('(min-width: 651px)');
+    const resize = () => { if (desktop.matches) setMenu(false); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    desktop.addEventListener('change', resize);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+      desktop.removeEventListener('change', resize);
+    };
+  }, [menu]);
   const [filter, setFilter] = useState('All');
   const [copy, setCopy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -46,11 +67,11 @@ export default function Home() {
 
   return <div className="yp" id="top">
     <a className="yp-skip" href="#work">Skip to work</a>
-    <header className="yp-header"><div className="yp-shell yp-nav-wrap">
+    <header className="yp-header" ref={headerRef}><div className="yp-shell yp-nav-wrap">
       <a className="yp-wordmark" href="#top" onClick={() => setMenu(false)}>yen<span>.</span></a>
       <nav id="yp-nav" aria-label="Main navigation" className={menu ? 'yp-nav open' : 'yp-nav'}>{links.map(([href,label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}</nav>
       <a href={gh} className="yp-nav-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><Github size={20} /></a>
-      <button className="yp-menu" type="button" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="yp-nav">{menu ? <X size={22} /> : <Menu size={22} />}</button>
+      <button ref={menuRef} className="yp-menu" type="button" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="yp-nav"><span className="yp-menu-glyph" aria-hidden="true"><Menu size={22} className="yp-menu-open" /><X size={22} className="yp-menu-close" /></span></button>
     </div></header>
 
     <main className="yp-shell">
@@ -61,7 +82,7 @@ export default function Home() {
           <span className="yp-availability"><i /> Independent developer</span>
         </div>
         <div className="yp-hero-content">
-          <div><div className="yp-eyebrow">Development / Design / Systems</div><h1>Software with<br className="yp-desktop-break" /> <em>intent.</em></h1></div>
+          <div><h1>Software with<br className="yp-desktop-break" /> <span className="yp-intent">intent.</span></h1></div>
           <div className="yp-hero-side"><p>I build interfaces, developer tools and automation systems. Currently working on Monolith, a Luau UI framework, and Havoc, a multipurpose Discord bot.</p><div className="yp-actions"><a href="#work" className="yp-button yp-primary">Selected work <ArrowDown size={16} /></a><LinkOut href={gh} className="yp-button">GitHub</LinkOut></div></div>
         </div>
         <div className="yp-hero-bottom"><span>01 / Portfolio</span><span>Designing, building, refining.</span></div>
