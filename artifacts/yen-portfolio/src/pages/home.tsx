@@ -59,6 +59,11 @@ export default function Home() {
   }, [menu]);
   const [filter, setFilter] = useState('All');
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
+  useEffect(() => {
+    if (copy === 'idle') return;
+    const timeout = window.setTimeout(() => setCopy('idle'), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [copy]);
   const [failed, setFailed] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const items = filter === 'All' ? repos : repos.filter(item => item.type === filter);
