@@ -8,7 +8,7 @@ My personal site, built with React, TypeScript, Vite and Tailwind.
 
 ## Running locally
 
-From the workspace root:
+From the workspace root on Linux x64 (the workspace currently excludes native packages for other platforms):
 
 ```sh
 corepack enable
@@ -23,6 +23,6 @@ pnpm --filter @workspace/yen-portfolio run typecheck
 pnpm --filter @workspace/yen-portfolio run build
 ```
 
-Build output: `artifacts/yen-portfolio/dist/public/`.
+Build output: `artifacts/yen-portfolio/dist/public/`. GitHub Actions runs the frontend type check and build.
 
-The other workspaces are part of the original project scaffold. See [LICENSE.md](LICENSE.md) for usage terms.
+The API server, sandbox and database packages are inherited from the original Replit workspace. The commands above target the portfolio frontend. See [LICENSE.md](LICENSE.md) for usage terms.
