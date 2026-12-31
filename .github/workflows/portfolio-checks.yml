@@ -1,0 +1,23 @@
+name: Portfolio checks
+on:
+  push:
+    paths: ['artifacts/yen-portfolio/**', 'lib/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.github/workflows/portfolio-checks.yml']
+  pull_request:
+    paths: ['artifacts/yen-portfolio/**', 'lib/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.github/workflows/portfolio-checks.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @workspace/yen-portfolio run typecheck
+      - run: pnpm --filter @workspace/yen-portfolio run build
