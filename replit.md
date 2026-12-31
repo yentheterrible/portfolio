@@ -1,45 +1,17 @@
-# [Project name]
+# Portfolio – Replit workspace
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+The personal site is in `artifacts/yen-portfolio/`. See [README.md](README.md) for local setup and build commands.
 
-## Run & Operate
+- Run `pnpm --filter @workspace/yen-portfolio run dev` for the frontend.
+- The frontend defaults to port 5173.
+- Run `pnpm run typecheck` for workspace-wide checks.
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+## Shared scaffold
 
-## Stack
+The workspace includes an Express API server, a UI sandbox, OpenAPI client packages, and PostgreSQL/Drizzle utilities inherited from the Replit template. They are separate from the frontend instructions above.
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- `pnpm --filter @workspace/api-server run dev` starts the API server on port 5000.
+- `pnpm --filter @workspace/api-spec run codegen` regenerates client types from the API spec.
+- `pnpm --filter @workspace/db run push` updates the development DB schema. Database commands need `DATABASE_URL`.
 
-## Where things live
-
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+Do not commit database credentials.
