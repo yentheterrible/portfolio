@@ -1,9 +1,9 @@
 name: Portfolio checks
 on:
   push:
-    paths: ['artifacts/yen-portfolio/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.github/workflows/portfolio-checks.yml']
+    paths: ['artifacts/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.github/workflows/portfolio-checks.yml']
   pull_request:
-    paths: ['artifacts/yen-portfolio/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.github/workflows/portfolio-checks.yml']
+    paths: ['artifacts/**', '**/package.json', 'pnpm-*.yaml', 'tsconfig*.json', '.github/workflows/portfolio-checks.yml']
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm test
-      - run: pnpm --filter @workspace/yen-portfolio run typecheck
+      - run: pnpm --filter @workspace/api-server run build
+      - run: pnpm typecheck
       - run: pnpm --filter @workspace/yen-portfolio run build
       - run: pnpm --filter @workspace/yen-portfolio exec playwright install --with-deps --only-shell chromium
       - run: pnpm --filter @workspace/yen-portfolio run test:browser

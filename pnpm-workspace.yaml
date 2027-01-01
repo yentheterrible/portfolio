@@ -1,5 +1,6 @@
 packages:
   - artifacts/yen-portfolio
+  - artifacts/api-server
 minimumReleaseAge: 1440
 onlyBuiltDependencies:
   - esbuild

@@ -4,9 +4,9 @@
   "scripts": {
     "dev": "pnpm --filter @workspace/yen-portfolio dev",
     "build": "pnpm --filter @workspace/yen-portfolio build",
-    "typecheck": "pnpm --filter @workspace/yen-portfolio typecheck",
+    "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @workspace/yen-portfolio test",
-    "lint": "oxlint --deny-warnings artifacts/yen-portfolio/src artifacts/yen-portfolio/tests"
+    "lint": "oxlint --deny-warnings artifacts/yen-portfolio/src artifacts/yen-portfolio/tests artifacts/api-server/src"
   },
   "devDependencies": {
     "oxlint": "^1.50.0",

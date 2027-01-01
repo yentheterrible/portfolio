@@ -36,3 +36,7 @@ The Playwright suite starts the production preview on port 4173. It checks layou
 - The mountain panorama is original generated artwork. Geist is self-hosted under the [SIL Open Font License](artifacts/yen-portfolio/public/geist-license.txt).
 
 See [LICENSE.md](LICENSE.md) for portfolio usage terms.
+
+## Separate health service
+
+The Vercel project `portfolio-api-server` has its own build root in `artifacts/api-server/`. It serves `GET /api/healthz` independently of the static site. Run it with `PORT=8080 pnpm --filter @workspace/api-server dev`. It needs no database.
