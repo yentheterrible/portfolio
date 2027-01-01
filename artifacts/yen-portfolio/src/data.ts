@@ -1,5 +1,21 @@
 export const github = 'https://github.com/yentheterrible';
 export const docs = 'https://monolith.yentheterrible.workers.dev/docs/';
+export const havoc = 'https://havocbot.pages.dev/';
+export const setupSteps = [
+  {
+    command: ',setup',
+    description: 'Check permissions without changing the server.',
+  },
+  {
+    command: ',log add #server-log moderation',
+    description: 'Send moderation events to a dedicated channel.',
+  },
+  {
+    command: ',config view',
+    description: 'Review the active logging routes and roles.',
+  },
+];
+
 export const email = 'yenthet3rrible@gmail.com';
 export const discord = 'yentheterrible_';
 

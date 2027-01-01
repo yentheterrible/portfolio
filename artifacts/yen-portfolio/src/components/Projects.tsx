@@ -1,5 +1,11 @@
-import { ArrowUpRight, ChevronDown, Layers, FolderGit2 } from 'lucide-react';
-import { docs, github, repositories } from '../data';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  MessageSquare,
+  Layers,
+  FolderGit2,
+} from 'lucide-react';
+import { docs, github, havoc, repositories, setupSteps } from '../data';
 import { Gallery } from './Gallery';
 import { Benchmark } from './Benchmark';
 
@@ -113,12 +119,52 @@ function SwiftCache() {
   );
 }
 
+function Havoc() {
+  return (
+    <article className="feature havoc" id="havoc" aria-labelledby="havoc-title">
+      <div className="copy">
+        <h3 id="havoc-title">
+          <span className="layers">
+            <MessageSquare size={24} />
+          </span>
+          Havoc
+        </h3>
+        <div className="meta">
+          Discord bot <span>·</span>
+          <Resource href={github}>By Yen</Resource>
+        </div>
+        <p>
+          I built Havoc to help Discord moderators manage their servers. Its
+          setup command checks permissions before anyone changes a role or
+          configures a logging channel.
+        </p>
+        <div className="resources">
+          <Resource href={havoc}>Website</Resource>
+          <Resource href={havoc + 'docs/'}>Docs</Resource>
+        </div>
+      </div>
+      <div className="workflow">
+        <h4>Setting up moderation logs</h4>
+        <ol>
+          {setupSteps.map(({ command, description }) => (
+            <li key={command}>
+              <code>{command}</code>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </article>
+  );
+}
+
 export function Projects() {
   return (
     <section className="shell" id="projects" tabIndex={-1}>
       <h2>Selected projects</h2>
       <Monolith />
       <SwiftCache />
+      <Havoc />
       <div className="others">
         <h3>More projects</h3>
         {repositories.map((repo) => (

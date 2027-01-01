@@ -212,11 +212,16 @@ html:has(dialog[open]) {
 footer {
   border-top: 1px solid var(--line);
 }
-.swift {
+.havoc {
+  border-top: 1px solid var(--line);
+}
+.swift,
+.havoc {
   padding-block: 3.5rem;
   align-items: start;
 }
-.swift .copy {
+.swift .copy,
+.havoc .copy {
   padding-top: 0;
 }
 .benchmark {
@@ -285,6 +290,48 @@ select:hover {
 .benchmark p {
   font-size: var(--small);
   color: var(--muted);
+}
+.havoc .meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+}
+.havoc .meta a:hover {
+  text-decoration: underline;
+}
+.workflow {
+  padding-inline: clamp(1.25rem, 2.6vw, 2.25rem);
+  min-width: 0;
+}
+.workflow h4 {
+  font-size: 1.125rem;
+  font-weight: 550;
+  margin-bottom: 1.35rem;
+}
+.workflow ol {
+  list-style: decimal-leading-zero;
+  padding-left: 2rem;
+}
+.workflow li {
+  padding-left: 0.65rem;
+}
+.workflow li::marker {
+  color: var(--muted);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+.workflow li + li {
+  margin-top: 1rem;
+}
+.workflow code {
+  color: var(--blue);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.workflow p {
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
 }
 .others {
   padding: 2.6rem 0 var(--space);

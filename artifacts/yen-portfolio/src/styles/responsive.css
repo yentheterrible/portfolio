@@ -53,7 +53,11 @@
   .resources {
     margin-top: 0.55rem;
   }
-  .swift {
+  .workflow {
+    padding-inline: 0;
+  }
+  .swift,
+  .havoc {
     padding-block: 2.75rem;
   }
   .benchmark {

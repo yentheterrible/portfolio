@@ -165,3 +165,18 @@ test('email, Discord and clipboard denial', async ({ page, context }) => {
     /Copy failed/,
   ]);
 });
+
+test('Havoc credits Yen and links the documented workflow', async ({
+  page,
+}) => {
+  const project = page.getByRole('article', { name: 'Havoc' });
+  await expect(project.getByRole('link', { name: 'By Yen' })).toHaveAttribute(
+    'href',
+    'https://github.com/yentheterrible',
+  );
+  await expect(project.getByRole('link', { name: 'Docs' })).toHaveAttribute(
+    'href',
+    'https://havocbot.pages.dev/docs/',
+  );
+  await expect(project.getByRole('listitem')).toHaveCount(3);
+});
