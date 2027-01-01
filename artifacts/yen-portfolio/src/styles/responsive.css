@@ -1,0 +1,265 @@
+@media (min-width: 110rem) {
+  .ridge {
+    object-fit: fill;
+    width: min(100%, 120rem);
+    margin: auto;
+    mask-image:
+      linear-gradient(transparent, black 18%, black 74%, transparent),
+      linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 68rem) {
+  :root {
+    --gap: 2.25rem;
+    --gutter: 5vw;
+  }
+  .hero p {
+    max-width: 22em;
+  }
+  .feature {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .copy {
+    padding-top: 0;
+  }
+  .benchmark {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .others a {
+    grid-template-columns: auto 1.4fr 3fr 1fr auto;
+  }
+  .ridge {
+    object-position: 60% center;
+  }
+  .hero:before {
+    background: linear-gradient(
+      90deg,
+      var(--bg),
+      #07090dbd 35%,
+      transparent 72%
+    );
+  }
+}
+@media (max-width: 56.25rem) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .copy p {
+    max-width: 62ch;
+  }
+  .resources {
+    margin-top: 0.55rem;
+  }
+  .swift {
+    padding-block: 2.75rem;
+  }
+  .benchmark {
+    grid-template-columns: 1fr auto;
+    padding: 1.75rem;
+    gap: 2rem;
+  }
+  .others a {
+    grid-template-columns: auto 1fr auto auto;
+    gap: 0.5rem 1rem;
+  }
+  .others span {
+    grid-column: 2/-1;
+    grid-row: 2;
+  }
+  .split {
+    grid-template-columns: 1fr 1.65fr;
+  }
+  .hero p {
+    max-width: 20em;
+    text-wrap: pretty;
+  }
+  .ridge {
+    object-position: 64% 50%;
+  }
+}
+@media (max-width: 43.999rem) {
+  :root {
+    --header: 4rem;
+    --gutter: clamp(1.125rem, 5.6vw, 2.25rem);
+    --space: 3.25rem;
+    --title: clamp(1.8rem, 6.8vw, 2.15rem);
+  }
+  .wordmark {
+    font-size: 1.5rem;
+    gap: 7px;
+  }
+  .wordmark img {
+    width: 26px;
+  }
+  .menu {
+    display: grid;
+    margin-right: -0.5rem;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% var(--gutter) auto;
+    background: var(--panel);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    padding: 0.5rem;
+    box-shadow: 0 18px 38px #0009;
+    max-height: calc(100dvh - var(--header) - 2rem);
+    overflow: auto;
+  }
+  nav.open {
+    display: block;
+    animation: appear var(--ease);
+  }
+  nav a,
+  nav a:last-child {
+    min-height: 48px;
+    border: none;
+    background: none;
+    padding: 0 0.8rem;
+    border-radius: 0.4rem;
+  }
+  nav a:focus-visible {
+    outline-offset: -2px;
+  }
+  nav a[aria-current]:after {
+    display: none;
+  }
+  nav a[aria-current] {
+    background: #172337;
+  }
+  .hero {
+    padding: 3.25rem 0 clamp(12.75rem, 50vw, 14rem);
+  }
+  h1 {
+    font-size: clamp(3rem, 13vw, 4.25rem);
+  }
+  .hero p {
+    font-size: clamp(1.045rem, 4.4vw, 1.2rem);
+    max-width: 25em;
+    margin-top: 1rem;
+  }
+  .actions {
+    margin-top: 1.5rem;
+    gap: 0.7rem;
+  }
+  .button {
+    font-size: 0.9rem;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0 1rem;
+  }
+  .ridge {
+    top: auto;
+    height: clamp(15rem, 58vw, 19rem);
+    object-position: 77% 50%;
+    mask-image: linear-gradient(transparent, black 30%, black 75%, transparent);
+  }
+  .hero:before {
+    background: linear-gradient(150deg, var(--bg) 28%, transparent 71%);
+  }
+  #projects {
+    padding-top: 1rem;
+  }
+  #projects h2 {
+    gap: 1rem;
+  }
+  .feature {
+    padding-block: 2rem 2.5rem;
+    gap: 1.15rem;
+  }
+  .feature h3 {
+    font-size: 1.7rem;
+    gap: 0.7rem;
+  }
+  .feature h3 img,
+  .layers {
+    width: 35px;
+    height: 35px;
+  }
+  .meta {
+    margin: 0.85rem 0;
+  }
+  .copy p,
+  #about p {
+    font-size: 1rem;
+  }
+  .resources {
+    gap: 1.35rem;
+  }
+  .gallery-controls > span {
+    font-size: 0.825rem;
+  }
+  .counter {
+    margin-right: 0.7rem;
+  }
+  .preview span {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  .benchmark {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 1.25rem;
+  }
+  .others {
+    padding-top: 2.25rem;
+  }
+  .others a {
+    grid-template-columns: 1fr auto;
+    gap: 0.55rem;
+  }
+  .others svg:first-child {
+    display: none;
+  }
+  .others span {
+    grid-column: 1/-1;
+  }
+  .others small {
+    grid-column: 1;
+    grid-row: 3;
+    text-align: left;
+    color: var(--blue);
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .contact-list > *,
+  .contact-list a,
+  .contact-list > div > span {
+    gap: 0.6rem;
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 23rem) {
+  .button {
+    padding: 0 0.8rem;
+  }
+  .secondary svg:last-child {
+    display: none;
+  }
+  .contact-list > *,
+  .contact-list a,
+  .contact-list > div > span {
+    gap: 0.4rem;
+    font-size: 0.85rem;
+  }
+  .gallery-controls > span span {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
